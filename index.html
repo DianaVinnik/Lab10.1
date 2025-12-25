@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Список дел</title>
+    <!-- Подключаем jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 500px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            padding: 10px;
+            margin: 5px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #544caf;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #4553a0;
+        }
+        .even {
+            background-color: #bababa; 
+        }
+        .odd {
+            background-color: white; 
+        }
+    </style>
+</head>
+<body>
+    <h1>Мой список дел</h1>
+    
+    <ul id="todoList">
+        <li>Сделать лабораторную работу по веб-дизанйу</li>
+        <li>Успешно сдать сессию</li>
+        <li>Встретиться с друзьями</li>
+        <li>Прочитать Гарри Поттера</li>
+        <li>Сходить в тренажерный зал</li>
+    </ul>
+    
+    <button id="actionButton">Выполнить действия</button>
+
+    <script>
+        $(document).ready(function() {
+            $('#actionButton').click(function() {
+                // 1. Изменяем текст заголовка страницы
+                $('h1').text('Обновленный список дел!');
+                
+                // 2. Покрасить четные элементы в серый, нечетные в белый
+                $('#todoList li').each(function(index) {
+                    if (index % 2 === 0) {
+                        $(this).addClass('odd').removeClass('even');
+                    } else {
+                        $(this).addClass('even').removeClass('odd');
+                    }
+                });
+                
+                // 3. Добавить новый пункт в конец списка
+                $('#todoList').append('<li>Изучить jQuery</li>');
+                
+                $('#todoList li:last').each(function() {
+                    const index = $('#todoList li').index(this);
+                    if (index % 2 === 0) {
+                        $(this).addClass('odd').removeClass('even');
+                    } else {
+                        $(this).addClass('even').removeClass('odd');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
